@@ -150,6 +150,113 @@
 
         </div>
 
+        <!-- Hyper Frames -->
+        <div class="hyper-section" id="hyperSection">
+            <div class="hyper-header">
+                <div class="section-label">HYPER FRAMES <span class="muted-label" id="hyperSlotCount"></span></div>
+                <div class="hf-res-btns" id="hfResBtns">
+                    <button class="hf-res-btn active" data-res="downbeat_whole">1/1</button>
+                    <button class="hf-res-btn" data-res="half_note">1/2</button>
+                    <button class="hf-res-btn" data-res="quarter_note">1/4</button>
+                </div>
+                <div style="display:flex;gap:5px;">
+                    <button class="btn-small" id="hyperAutoFillBtn">↻ auto-fill</button>
+                    <button class="btn-small" id="hyperClearFramesBtn">✕ clear</button>
+                </div>
+            </div>
+            <div class="hyper-frames-scroll" id="hyperFramesScroll">
+                <div class="hyper-frames-strip" id="hyperFramesStrip"></div>
+            </div>
+        </div>
+
+        <!-- Video Compositor -->
+        <div class="compositor-outer" id="compositorOuter">
+
+            <div class="compositor-preview-col">
+                <div class="section-label">VIDEO OUTPUT</div>
+                <div class="preview-wrap">
+                    <canvas id="compositorCanvas" width="640" height="360"></canvas>
+                </div>
+                <div class="playback-bar">
+                    <button class="btn-small" id="playBtn">▶ play</button>
+                    <input type="range" id="playheadSlider" min="0" max="1000" value="0" step="0.1" class="playhead-slider">
+                    <div class="playhead-time" id="playheadTime">0:00.000</div>
+                </div>
+            </div>
+
+            <div class="compositor-ctrl-col">
+
+                <div class="ctrl-block">
+                    <div class="ctrl-block-label">WEBCAM · GREEN SCREEN</div>
+                    <div class="ctrl-row">
+                        <button class="btn-small" id="webcamBtn">◉ cam off</button>
+                        <label class="ctrl-label">key</label>
+                        <input type="color" id="chromaColor" value="#00cc00" class="chroma-swatch">
+                        <label class="ctrl-label">tol</label>
+                        <input type="range" id="chromaTol" min="10" max="200" value="80" class="mini-range">
+                        <span class="ctrl-val" id="chromaTolVal">80</span>
+                    </div>
+                    <div class="ctrl-row">
+                        <label class="ctrl-label">cam opacity</label>
+                        <input type="range" id="camOpacity" min="0" max="100" value="100" class="mini-range">
+                        <span class="ctrl-val" id="camOpacityVal">100%</span>
+                    </div>
+                </div>
+
+                <div class="ctrl-block">
+                    <div class="ctrl-block-label">PAD LAYER</div>
+                    <div class="ctrl-row">
+                        <button class="btn-small" id="loadPhotoBtn">↑ photo</button>
+                        <button class="btn-small" id="loadMouthBtn">↑ mouth</button>
+                        <label class="ctrl-label">bg</label>
+                        <select id="padBgType" class="ctrl-select">
+                            <option value="maze">maze POV</option>
+                            <option value="terminal">terminal</option>
+                            <option value="matrix">matrix</option>
+                            <option value="hex">hex dump</option>
+                            <option value="dark">dark</option>
+                        </select>
+                    </div>
+                    <div class="ctrl-row">
+                        <label class="ctrl-label">bounce</label>
+                        <input type="range" id="bounceAmt" min="0" max="30" value="10" class="mini-range">
+                        <label class="ctrl-label">mouth</label>
+                        <input type="range" id="mouthAmt" min="0" max="30" value="8" class="mini-range">
+                        <label class="ctrl-label">size%</label>
+                        <input type="range" id="photoScale" min="20" max="120" value="60" class="mini-range">
+                        <span class="ctrl-val" id="photoScaleVal">60%</span>
+                    </div>
+                </div>
+
+                <div class="ctrl-block">
+                    <div class="ctrl-block-label">EFFECTS ENGINE</div>
+                    <div class="fx-grid">
+                        <label class="fx-chip"><input type="checkbox" id="fxNegative" checked><span>NEG ×2</span></label>
+                        <label class="fx-chip"><input type="checkbox" id="fxStrobe" checked><span>STROBE</span></label>
+                        <label class="fx-chip"><input type="checkbox" id="fxGlitch" checked><span>GLITCH</span></label>
+                        <label class="fx-chip"><input type="checkbox" id="fxFilmPop" checked><span>FILM</span></label>
+                        <label class="fx-chip"><input type="checkbox" id="fxScanlines" checked><span>SCAN</span></label>
+                        <label class="fx-chip"><input type="checkbox" id="fxKaleid"><span>KALEID</span></label>
+                        <label class="fx-chip"><input type="checkbox" id="fxCandle" checked><span>CANDLE</span></label>
+                        <label class="fx-chip"><input type="checkbox" id="fxSticker" checked><span>STICKER</span></label>
+                    </div>
+                    <div class="ctrl-row" style="margin-top:5px;">
+                        <label class="ctrl-label">chaos</label>
+                        <input type="range" id="chaosLevel" min="0" max="100" value="65" class="mini-range">
+                        <span class="ctrl-val" id="chaosVal">65</span>
+                    </div>
+                </div>
+
+                <div class="ctrl-block">
+                    <div class="ctrl-block-label">CAPTURE</div>
+                    <div class="ctrl-row">
+                        <button class="btn-export" id="captureFrameBtn">⬛ Save Frame</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
     </div>
 
     <!-- Manual Lyrics Modal -->

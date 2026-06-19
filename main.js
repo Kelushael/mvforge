@@ -95,3 +95,21 @@ ipcMain.handle('transcribe', async (_, { audioPath, pythonCmd, modelSize }) => {
         proc.on('error', (err) => resolve({ ok: false, error: err.message }));
     });
 });
+
+ipcMain.handle('open-image', async () => {
+    const result = await dialog.showOpenDialog(win, {
+        properties: ['openFile'],
+        filters: [{ name: 'Image', extensions: ['png','jpg','jpeg','gif','webp','bmp'] }],
+    });
+    return result.canceled ? null : result.filePaths[0];
+});
+
+ipcMain.handle('save-image', async (_, { base64, defaultName }) => {
+    const result = await dialog.showSaveDialog(win, {
+        defaultPath: defaultName,
+        filters: [{ name: 'PNG', extensions: ['png'] }],
+    });
+    if (result.canceled) return null;
+    fs.writeFileSync(result.filePath, Buffer.from(base64, 'base64'));
+    return result.filePath;
+});
